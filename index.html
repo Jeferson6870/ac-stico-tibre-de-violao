@@ -1053,6 +1053,9 @@
       var dragging = false;
 
       function handlePointer(clientY) {
+               
+          if (typeof isLocked !== 'undefined' && isLocked) return;
+
         var rect = track.getBoundingClientRect();
         var usableTop = rect.top + 4;
         var usableHeight = rect.height - 8;
@@ -1252,16 +1255,27 @@
       nodeAnalyser = ctx.createAnalyser();
       nodeAnalyser.fftSize = 256;
 
-      src.connect(nodeAnalyser);
-      nodeAnalyser.connect(nodeHpf);
-      nodeHpf.connect(nodeBody);
-      nodeBody.connect(nodeBass);
-      nodeBass.connect(nodeMid);
-      nodeMid.connect(nodePres);
-      nodePres.connect(nodeTreb);
-      nodeTreb.connect(nodeLpf);
-      nodeLpf.connect(nodeGain);
-      nodeGain.connect(ctx.destination);
+             var monoSum = ctx.createGain();
+        monoSum.channelCount = 1;
+        monoSum.channelCountMode = 'explicit';
+        monoSum.channelInterpretation = 'speakers';
+
+        src.connect(monoSum);
+        monoSum.connect(nodeAnalyser);
+        nodeAnalyser.connect(nodeHpf);
+        nodeHpf.connect(nodeBody);
+        nodeBody.connect(nodeBass);
+        nodeBass.connect(nodeMid);
+        nodeMid.connect(nodePres);
+        nodePres.connect(nodeTreb);
+        nodeTreb.connect(nodeLpf);
+        nodeLpf.connect(nodeGain);
+
+        var outMerger = ctx.createChannelMerger(2);
+        nodeGain.connect(outMerger, 0, 0);
+        nodeGain.connect(outMerger, 0, 1);
+        outMerger.connect(ctx.destination);
+
 
       isRunning = true;
       updateAudioNodes();
