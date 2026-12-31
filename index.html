@@ -1211,25 +1211,8 @@
       ctx = new AudioCtx({ latencyHint: 0.005 });
       if (ctx.state === 'suspended') await ctx.resume();
 
-                var rawSrc = ctx.createMediaStreamSource(stream);
-        rawSrc.channelCount = 2;
-        rawSrc.channelCountMode = 'explicit';
-        rawSrc.channelInterpretation = 'discrete';
-        var src = ctx.createScriptProcessor(256, 2, 1);
-        src.onaudioprocess = function(ev) {
-          var ib = ev.inputBuffer;
-          var ob = ev.outputBuffer.getChannelData(0);
-          var c0 = ib.getChannelData(0);
-          var c1 = ib.numberOfChannels > 1 ? ib.getChannelData(1) : c0;
-          for (var i = 0; i < ob.length; i++) {
-            ob[i] = c0[i] + c1[i];
-          }
-        };
-        var keepAlive = ctx.createGain();
-        keepAlive.gain.value = 0;
-        rawSrc.connect(src);
-        src.connect(keepAlive);
-        keepAlive.connect(ctx.destination);
+               var src = ctx.createMediaStreamSource(stream);
+
 
 
 
@@ -1328,17 +1311,20 @@
     updateAudioNodes();
   });
 
-  document.getElementById('lockBtn').addEventListener('click', function() {
+   document.getElementById('lockBtn').addEventListener('click', function() {
     isLocked = !isLocked;
     this.textContent = isLocked ? '🔒 Travado' : '🔓 Travar';
     this.style.borderColor = isLocked ? '#ffaa00' : '';
     this.style.color = isLocked ? '#ffaa00' : '';
     var badge = document.getElementById('lockStatusBadge');
     if (badge) badge.style.display = isLocked ? 'inline' : 'none';
-    document.querySelectorAll('#fadersBoard input[type="range"]').forEach(function(sl) {
-      sl.disabled = isLocked;
-    });
+    var board = document.getElementById('fadersBoard');
+    if (board) {
+      board.style.pointerEvents = isLocked ? 'none' : 'auto';
+      board.style.opacity = isLocked ? '0.65' : '1';
+    }
   });
+
 
   document.getElementById('resetBtn').addEventListener('click', function() {
     if (isLocked) return;
