@@ -410,3 +410,1012 @@
       text-transform: uppercase;
       text-align: center;
     }
+
+    .fader-body {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+min-height: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 4px;
+padding: 4px 0;
+position: relative;
+}
+.scale-marks {
+height: 100%;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+font-size: 0.58rem;
+font-weight: 700;
+color: var(--text-muted);
+text-align: right;
+padding: 4px 0;
+}
+.scale-marks span.mid-mark {
+color: var(--rgb-color);
+}
+.slider-track-wrap {
+height: 100%;
+width: 34px;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+}
+input[type="range"].v-fader {
+-webkit-appearance: none;
+appearance: none;
+width: 140px;
+height: 28px;
+background: transparent;
+transform: rotate(-90deg);
+cursor: pointer;
+touch-action: none;
+}
+input[type="range"].v-fader:disabled {
+cursor: not-allowed;
+opacity: 0.65;
+}
+input[type="range"].v-fader::-webkit-slider-runnable-track {
+width: 100%;
+height: 8px;
+background: #07070c;
+border-radius: 4px;
+border: 1px solid var(--border-subtle);
+box-shadow: inset 0 1px 4px #000;
+}
+input[type="range"].v-fader::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 22px;
+height: 26px;
+border-radius: 5px;
+background: linear-gradient(180deg, #ffffff, #cfd2dc);
+border: 2px solid var(--rgb-color);
+box-shadow: 0 0 10px var(--rgb-glow);
+margin-top: -10px;
+}
+.fader-val {
+background: #07070c;
+border: 1px solid var(--border-subtle);
+border-radius: 5px;
+padding: 2px 7px;
+font-size: 0.74rem;
+font-weight: 800;
+color: var(--rgb-color);
+min-width: 38px;
+text-align: center;
+font-variant-numeric: tabular-nums;
+}
+.lock-badge {
+display: none;
+font-size: 0.65rem;
+color: #ffaa00;
+font-weight: 800;
+margin-left: 6px;
+}
+.lock-badge.visible {
+display: inline;
+}
+footer {
+background: #0b0b10;
+border-top: 1px solid var(--border-subtle);
+padding: 6px 12px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 6px;
+flex-shrink: 0;
+flex-wrap: wrap;
+}
+.footer-left, .footer-right {
+display: flex;
+align-items: center;
+gap: 6px;
+flex-wrap: wrap;
+}
+.btn-foot {
+background: var(--card-bg);
+color: var(--text-main);
+border: 1px solid var(--border-subtle);
+border-radius: 6px;
+padding: 6px 10px;
+font-size: 0.73rem;
+font-weight: 800;
+cursor: pointer;
+transition: all 0.15s;
+}
+.btn-foot.mute-active {
+background: var(--danger);
+color: #fff;
+border-color: var(--danger);
+box-shadow: 0 0 12px rgba(255, 42, 85, 0.55);
+}
+.btn-foot.bypass-active {
+background: #ffaa00;
+color: #050508;
+border-color: #ffaa00;
+}
+.btn-foot.lock-active {
+background: rgba(255, 170, 0, 0.22);
+color: #ffaa00;
+border-color: #ffaa00;
+box-shadow: 0 0 10px rgba(255, 170, 0, 0.3);
+}
+.btn-foot.save-new {
+border-color: var(--rgb-color);
+color: var(--rgb-color);
+background: var(--rgb-dim);
+}
+.modal-backdrop {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.85);
+z-index: 999;
+align-items: center;
+justify-content: center;
+padding: 14px;
+}
+.modal-backdrop.open {
+display: flex;
+}
+.modal-card {
+background: #12121b;
+border: 1.5px solid var(--rgb-color);
+border-radius: 12px;
+width: 100%;
+max-width: 470px;
+padding: 16px;
+box-shadow: 0 0 28px var(--rgb-glow);
+}
+.modal-title {
+font-size: 0.95rem;
+font-weight: 800;
+color: var(--rgb-color);
+margin-bottom: 8px;
+}
+.modal-text {
+font-size: 0.78rem;
+color: var(--text-muted);
+line-height: 1.4;
+margin-bottom: 10px;
+}
+.modal-input, .modal-textarea {
+width: 100%;
+background: #07070c;
+color: #fff;
+border: 1px solid var(--border-subtle);
+border-radius: 7px;
+padding: 9px 10px;
+font-size: 0.82rem;
+outline: none;
+margin-bottom: 10px;
+user-select: text;
+-webkit-user-select: text;
+}
+.modal-textarea {
+height: 82px;
+font-family: monospace;
+font-size: 0.76rem;
+resize: none;
+}
+.modal-actions {
+display: flex;
+justify-content: flex-end;
+gap: 8px;
+flex-wrap: wrap;
+}
+.btn-modal {
+padding: 7px 13px;
+border-radius: 6px;
+font-size: 0.78rem;
+font-weight: 800;
+cursor: pointer;
+border: 1px solid var(--border-subtle);
+background: var(--card-bg);
+color: #fff;
+}
+.btn-modal.primary {
+background: var(--rgb-color);
+color: #050508;
+border-color: var(--rgb-color);
+}
+.toast {
+position: fixed;
+top: 52px;
+left: 50%;
+transform: translateX(-50%);
+background: #141420;
+color: #fff;
+border: 1px solid var(--rgb-color);
+padding: 7px 14px;
+border-radius: 20px;
+font-size: 0.76rem;
+font-weight: 700;
+z-index: 1200;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.2s;
+box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+}
+.toast.show {
+opacity: 1;
+}
+  </style>
+</head>
+<body>
+  <div id="envWarning">Aviso: Abra no navegador Chrome (ou app instalado) para liberar o áudio USB da UM2.</div>
+
+  <header>
+    <div class="brand">
+      <div class="led-dot" id="powerLed"></div>
+      <div>
+        <div class="brand-title">ACOUSTIC <span>RGB</span> STUDIO PRO</div>
+        <div class="brand-sub" id="statusSub">UM2 INST 2 + MIC 1 • v4.4</div>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <select class="input-select" id="audioInputSelect" title="Entrada de Áudio"></select>
+      <div class="vu-wrap" title="Nível de Entrada">
+        <div class="vu-fill" id="vuFill"></div>
+      </div>
+      <button class="btn-power" id="btnPower">LIGAR ÁUDIO</button>
+      <button class="btn-icon" id="btnFullscreen" title="Tela Cheia">⛶</button>
+    </div>
+  </header>
+
+  <div class="rgb-bar">
+    <span class="rgb-label">Cor RGB:</span>
+    <div class="rgb-swatches">
+      <div class="swatch active" data-color="#00f2fe" style="background:#00f2fe" title="Ciano"></div>
+      <div class="swatch" data-color="#00ff88" style="background:#00ff88" title="Verde"></div>
+      <div class="swatch" data-color="#ff0055" style="background:#ff0055" title="Vermelho/Pink"></div>
+      <div class="swatch" data-color="#ffaa00" style="background:#ffaa00" title="Âmbar"></div>
+      <div class="swatch" data-color="#b829ea" style="background:#b829ea" title="Roxo"></div>
+      <div class="swatch" data-color="#3b82f6" style="background:#3b82f6" title="Azul"></div>
+      <div class="swatch swatch-rainbow" data-rainbow="true">ARCO-ÍRIS</div>
+      <label class="color-picker-wrap">
+        <span>Livre:</span>
+        <input type="color" id="customColorPicker" value="#00f2fe">
+      </label>
+    </div>
+  </div>
+
+  <main>
+    <section class="section-box">
+      <div class="section-header">
+        <span class="section-title">1. Modelo de Violão (Timbre Puro)</span>
+        <button class="btn-script-ia" id="btnOpenIaModal">+ Script IA</button>
+      </div>
+      <div class="presets-grid" id="presetsGrid"></div>
+    </section>
+
+    <section class="section-box faders-section">
+      <div class="section-header">
+        <div>
+          <span class="section-title">2. Regulagem Acústica (Escala 0 a 10)</span>
+          <span class="lock-badge" id="lockBadge">🔒 CONTROLES TRAVADOS</span>
+        </div>
+      </div>
+      <div class="faders-grid" id="fadersGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-left">
+      <button class="btn-foot" id="btnMute">🔇 MUTE</button>
+      <button class="btn-foot" id="btnBypass">BYPASS (CRU)</button>
+      <button class="btn-foot" id="btnLock">🔓 TRAVAR</button>
+    </div>
+    <div class="footer-right">
+      <button class="btn-foot" id="btnReset">Restaurar Padrão</button>
+      <button class="btn-foot" id="btnUpdatePreset">Atualizar Atual</button>
+      <button class="btn-foot save-new" id="btnOpenSaveModal">+ Salvar Novo Preset</button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="saveModal">
+    <div class="modal-card">
+      <div class="modal-title">+ Salvar Novo Preset</div>
+      <p class="modal-text">Digite o nome do seu novo preset. Ele será criado como um botão separado sem apagar nenhum outro.</p>
+      <input type="text" class="modal-input" id="newPresetName" placeholder="Ex: Taylor Brilho Igreja, Violão Base...">
+      <input type="text" class="modal-input" id="newPresetDesc" placeholder="Descrição curta (opcional)">
+      <div class="modal-actions">
+        <button class="btn-modal" id="btnCancelSave">Cancelar</button>
+        <button class="btn-modal primary" id="btnConfirmSave">Salvar Novo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="iaModal">
+    <div class="modal-card">
+      <div class="modal-title">+ Adicionar Timbre por Script (IA)</div>
+      <p class="modal-text">Copie o comando abaixo para pedir qualquer timbre limpo a uma IA e cole o código JSON gerado aqui embaixo:</p>
+      <div class="modal-actions" style="justify-content:flex-start; margin-bottom:8px;">
+        <button class="btn-modal" id="btnCopyPrompt">📋 Copiar Comando para IA</button>
+      </div>
+      <textarea class="modal-textarea" id="iaJsonInput" placeholder='Cole aqui o script JSON: {"name":"Violão Aveludado","desc":"Macio e quente","vol":8.0,"bass":7.0,"mid":5.0,"pres":3.5,"treb":4.0,"body":7.8}'></textarea>
+      <div class="modal-actions">
+        <button class="btn-modal" id="btnCancelIa">Fechar</button>
+        <button class="btn-modal primary" id="btnLoadIa">Carregar Preset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').then(function(reg) {
+      reg.update();
+    }).catch(function() {});
+  });
+}
+
+(function() {
+  if (window.location.protocol === 'content:' || window.location.protocol === 'file:') {
+    document.getElementById('envWarning').style.display = 'block';
+  }
+
+  const STORAGE_KEY = 'acoustic_rgb_studio_v4_4';
+
+  const FACTORY_PRESETS = [
+    {
+      id: 'taylor_814',
+      name: 'Taylor 814ce',
+      desc: 'Brilho cristalino agudo, médios limpos e definição',
+      vol: 8.5, bass: 3.5, mid: 2.5, pres: 8.6, treb: 9.2, body: 3.8,
+      factory: true
+    },
+    {
+      id: 'yamaha_ll16',
+      name: 'Yamaha LL16',
+      desc: 'Equilíbrio claro, firme e natural em todas cordas',
+      vol: 8.5, bass: 5.8, mid: 6.2, pres: 6.0, treb: 6.5, body: 6.0,
+      factory: true
+    },
+    {
+      id: 'martin_d28',
+      name: 'Martin D-28',
+      desc: 'Grave profundo de aço, bojo gigante e peso folk',
+      vol: 8.5, bass: 9.4, mid: 3.0, pres: 4.2, treb: 5.5, body: 9.5,
+      factory: true
+    },
+    {
+      id: 'takamine_ef341',
+      name: 'Takamine EF341',
+      desc: 'Médios cortantes de palco, ataque vivo e presença',
+      vol: 8.5, bass: 4.0, mid: 9.2, pres: 8.4, treb: 6.2, body: 3.5,
+      factory: true
+    },
+    {
+      id: 'gibson_j45',
+      name: 'Gibson J-45',
+      desc: 'Som quente amadeirado, fechado e vintage',
+      vol: 8.5, bass: 8.2, mid: 7.6, pres: 2.0, treb: 2.4, body: 8.6,
+      factory: true
+    },
+    {
+      id: 'godin_nylon',
+      name: 'Godin Nylon',
+      desc: 'Nylon aveludado, super doce e zero estalo',
+      vol: 8.8, bass: 7.6, mid: 6.4, pres: 0.8, treb: 1.0, body: 9.0,
+      factory: true
+    }
+  ];
+
+  const CHANNELS = [
+    { key: 'vol',  label: 'Volume' },
+    { key: 'bass', label: 'Graves' },
+    { key: 'mid',  label: 'Médios' },
+    { key: 'pres', label: 'Presença' },
+    { key: 'treb', label: 'Agudos' },
+    { key: 'body', label: 'Caixa' }
+  ];
+
+  let state = {
+    presets: JSON.parse(JSON.stringify(FACTORY_PRESETS)),
+    activeId: 'taylor_814',
+    values: { vol: 8.5, bass: 3.5, mid: 2.5, pres: 8.6, treb: 9.2, body: 3.8 },
+    rgbColor: '#00f2fe',
+    rainbow: false,
+    locked: false
+  };
+
+  let isMuted = false;
+  let isBypass = false;
+
+  let audioCtx = null;
+  let mediaStream = null;
+  let sourceNode = null;
+  let scriptProcessor = null;
+  let inputGainNode = null;
+  let hpfFilter = null;
+  let bodyFilter = null;
+  let bassFilter = null;
+  let midDipFilter = null;
+  let midPeakFilter = null;
+  let presFilter = null;
+  let trebFilter = null;
+  let lpfFilter = null;
+  let wetGain = null;
+  let dryGain = null;
+  let masterGain = null;
+  let analyser = null;
+  let vuAnimId = null;
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 2300);
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (Array.isArray(saved.presets) && saved.presets.length > 0) {
+          state.presets = saved.presets;
+        }
+        if (saved.activeId) state.activeId = saved.activeId;
+        if (saved.values) state.values = Object.assign({}, state.values, saved.values);
+        if (saved.rgbColor) state.rgbColor = saved.rgbColor;
+        if (typeof saved.rainbow === 'boolean') state.rainbow = saved.rainbow;
+        if (typeof saved.locked === 'boolean') state.locked = saved.locked;
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function hexToRgba(hex, alpha) {
+    const clean = hex.replace('#', '');
+    const num = parseInt(clean, 16);
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function applyTheme() {
+    const body = document.body;
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    if (state.rainbow) {
+      body.classList.add('rainbow-mode');
+      const rb = document.querySelector('.swatch-rainbow');
+      if (rb) rb.classList.add('active');
+    } else {
+      body.classList.remove('rainbow-mode');
+      body.style.setProperty('--rgb-color', state.rgbColor);
+      body.style.setProperty('--rgb-glow', hexToRgba(state.rgbColor, 0.45));
+      body.style.setProperty('--rgb-dim', hexToRgba(state.rgbColor, 0.14));
+      const match = document.querySelector(`.swatch[data-color="${state.rgbColor.toLowerCase()}"]`);
+      if (match) match.classList.add('active');
+      document.getElementById('customColorPicker').value = state.rgbColor;
+    }
+  }
+
+  function applyLockUI() {
+    const btnLock = document.getElementById('btnLock');
+    const badge = document.getElementById('lockBadge');
+    const cards = document.querySelectorAll('.fader-channel');
+    const sliders = document.querySelectorAll('input[type="range"].v-fader');
+
+    if (state.locked) {
+      btnLock.classList.add('lock-active');
+      btnLock.textContent = '🔒 TRAVADO';
+badge.classList.add('visible');
+cards.forEach(c => c.classList.add('locked'));
+sliders.forEach(s => s.disabled = true);
+} else {
+btnLock.classList.remove('lock-active');
+btnLock.textContent = '🔓 TRAVAR';
+badge.classList.remove('visible');
+cards.forEach(c => c.classList.remove('locked'));
+sliders.forEach(s => s.disabled = false);
+}
+}
+function renderPresets() {
+const grid = document.getElementById('presetsGrid');
+grid.innerHTML = '';
+state.presets.forEach(p => {
+const card = document.createElement('div');
+card.className = 'preset-card' + (p.id === state.activeId ? ' active' : '');
+card.innerHTML = <div class="preset-name">${escapeHtml(p.name)}</div><div class="preset-desc">${escapeHtml(p.desc || 'Timbre acústico')}</div>;
+if (!p.factory) {
+const del = document.createElement('button');
+del.className = 'preset-del';
+del.textContent = '✕';
+del.title = 'Remover preset';
+del.onclick = (ev) => {
+ev.stopPropagation();
+state.presets = state.presets.filter(item => item.id !== p.id);
+if (state.activeId === p.id && state.presets.length > 0) {
+selectPreset(state.presets[0].id);
+} else {
+saveState();
+renderPresets();
+}
+showToast('Preset removido.');
+};
+card.appendChild(del);
+}
+card.onclick = () => selectPreset(p.id);
+grid.appendChild(card);
+});
+}
+function escapeHtml(str) {
+return String(str).replace(/[&<>"']/g, m => ({
+'&': '&', '<': '<', '>': '>', '"': '"', "'": '''
+}[m]));
+}
+function selectPreset(id) {
+const found = state.presets.find(p => p.id === id);
+if (!found) return;
+state.activeId = found.id;
+state.values = {
+vol: Number(found.vol),
+bass: Number(found.bass),
+mid: Number(found.mid),
+pres: Number(found.pres),
+treb: Number(found.treb),
+body: Number(found.body)
+};
+saveState();
+renderPresets();
+updateSlidersUI();
+applyAudioParams();
+showToast(Timbre: ${found.name});
+}
+function renderSliders() {
+const grid = document.getElementById('fadersGrid');
+grid.innerHTML = '';
+CHANNELS.forEach(ch => {
+const col = document.createElement('div');
+col.className = 'fader-channel';
+col.innerHTML = <div class="fader-label">${ch.label}</div><div class="fader-body"><div class="scale-marks"><span>10</span><span>8</span><span class="mid-mark">5</span><span>2</span><span>0</span></div><div class="slider-track-wrap"><input type="range" class="v-fader" id="slider_${ch.key}" min="0" max="10" step="0.1" value="${state.values[ch.key]}"></div></div><div class="fader-val" id="val_${ch.key}">${Number(state.values[ch.key]).toFixed(1)}</div>;
+grid.appendChild(col);
+const input = col.querySelector('input');
+input.addEventListener('input', () => {
+if (state.locked) {
+input.value = state.values[ch.key];
+return;
+}
+const v = parseFloat(input.value);
+state.values[ch.key] = v;
+document.getElementById(val_${ch.key}).textContent = v.toFixed(1);
+applyAudioParams();
+saveState();
+});
+});
+resizeSliders();
+applyLockUI();
+}
+function resizeSliders() {
+document.querySelectorAll('.slider-track-wrap').forEach(wrap => {
+const h = wrap.clientHeight;
+const slider = wrap.querySelector('input.v-fader');
+if (slider && h > 30) {
+slider.style.width = (h - 8) + 'px';
+}
+});
+}
+function updateSlidersUI() {
+CHANNELS.forEach(ch => {
+const val = Number(state.values[ch.key]);
+const slider = document.getElementById(slider_${ch.key});
+const disp = document.getElementById(val_${ch.key});
+if (slider) slider.value = val;
+if (disp) disp.textContent = val.toFixed(1);
+});
+}
+function applyAudioParams() {
+if (!audioCtx || !masterGain) return;
+const now = audioCtx.currentTime;
+const v = state.values;
+if (isMuted || v.vol <= 0.01) {
+masterGain.gain.setTargetAtTime(0.0, now, 0.008);
+return;
+}
+const masterVol = Math.pow(v.vol / 10, 1.2) * 1.85;
+masterGain.gain.setTargetAtTime(masterVol, now, 0.012);
+if (isBypass) {
+wetGain.gain.setTargetAtTime(0.0, now, 0.012);
+dryGain.gain.setTargetAtTime(1.0, now, 0.012);
+return;
+} else {
+wetGain.gain.setTargetAtTime(1.0, now, 0.012);
+dryGain.gain.setTargetAtTime(0.0, now, 0.012);
+}
+const bodyDb = ((v.body - 5) / 5) * 16.5;
+bodyFilter.gain.setTargetAtTime(bodyDb, now, 0.015);
+const bassDb = ((v.bass - 5) / 5) * 16.5;
+bassFilter.gain.setTargetAtTime(bassDb, now, 0.015);
+const midDb = ((v.mid - 5) / 5) * 16.5;
+midPeakFilter.gain.setTargetAtTime(midDb, now, 0.015);
+const presDb = ((v.pres - 5) / 5) * 17.0;
+presFilter.gain.setTargetAtTime(presDb, now, 0.015);
+const trebDb = ((v.treb - 5) / 5) * 18.0;
+trebFilter.gain.setTargetAtTime(trebDb, now, 0.015);
+const cutoffHz = 1800 + Math.pow(v.treb / 10, 1.5) * 14200;
+lpfFilter.frequency.setTargetAtTime(cutoffHz, now, 0.02);
+}
+async function listDevices() {
+if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+try {
+const devices = await navigator.mediaDevices.enumerateDevices();
+const sel = document.getElementById('audioInputSelect');
+const prev = sel.value;
+sel.innerHTML = '';
+const inputs = devices.filter(d => d.kind === 'audioinput');
+inputs.forEach((d, idx) => {
+const opt = document.createElement('option');
+opt.value = d.deviceId;
+opt.textContent = d.label || Entrada Áudio ${idx + 1};
+sel.appendChild(opt);
+});
+const usbDev = inputs.find(d => /usb|behringer|codec|um2|audio/i.test(d.label));
+if (prev && inputs.some(d => d.deviceId === prev)) {
+sel.value = prev;
+} else if (usbDev) {
+sel.value = usbDev.deviceId;
+}
+} catch (e) {}
+}
+async function startAudio() {
+try {
+stopAudio(true);
+const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+audioCtx = new AudioContextClass({ latencyHint: 0.005 });
+if (audioCtx.state === 'suspended') {
+await audioCtx.resume();
+}
+const deviceId = document.getElementById('audioInputSelect').value;
+const constraints = {
+audio: {
+deviceId: deviceId ? { exact: deviceId } : undefined,
+channelCount: { min: 1, ideal: 2, max: 2 },
+echoCancellation: false,
+noiseSuppression: false,
+autoGainControl: false
+}
+};
+mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+const track = mediaStream.getAudioTracks()[0];
+if (track && track.applyConstraints) {
+try {
+await track.applyConstraints({
+channelCount: 2,
+echoCancellation: false,
+noiseSuppression: false,
+autoGainControl: false
+});
+} catch (e) {}
+}
+await listDevices();
+sourceNode = audioCtx.createMediaStreamSource(mediaStream);
+sourceNode.channelCount = 2;
+sourceNode.channelCountMode = 'explicit';
+sourceNode.channelInterpretation = 'discrete';
+scriptProcessor = audioCtx.createScriptProcessor(256, 2, 1);
+scriptProcessor.onaudioprocess = function(ev) {
+const inBuf = ev.inputBuffer;
+const out = ev.outputBuffer.getChannelData(0);
+const ch0 = inBuf.getChannelData(0);
+const ch1 = inBuf.numberOfChannels > 1 ? inBuf.getChannelData(1) : null;
+for (let i = 0; i < out.length; i++) {
+out[i] = ch1 ? (ch0[i] + ch1[i]) : ch0[i];
+}
+};
+inputGainNode = audioCtx.createGain();
+inputGainNode.gain.value = 1.25;
+sourceNode.connect(scriptProcessor);
+scriptProcessor.connect(inputGainNode);
+hpfFilter = audioCtx.createBiquadFilter();
+hpfFilter.type = 'highpass';
+hpfFilter.frequency.value = 65;
+hpfFilter.Q.value = 0.7;
+bodyFilter = audioCtx.createBiquadFilter();
+bodyFilter.type = 'peaking';
+bodyFilter.frequency.value = 110;
+bodyFilter.Q.value = 1.3;
+bassFilter = audioCtx.createBiquadFilter();
+bassFilter.type = 'lowshelf';
+bassFilter.frequency.value = 210;
+midDipFilter = audioCtx.createBiquadFilter();
+midDipFilter.type = 'peaking';
+midDipFilter.frequency.value = 460;
+midDipFilter.Q.value = 1.5;
+midDipFilter.gain.value = -3.5;
+midPeakFilter = audioCtx.createBiquadFilter();
+midPeakFilter.type = 'peaking';
+midPeakFilter.frequency.value = 820;
+midPeakFilter.Q.value = 1.1;
+presFilter = audioCtx.createBiquadFilter();
+presFilter.type = 'peaking';
+presFilter.frequency.value = 2500;
+presFilter.Q.value = 1.2;
+trebFilter = audioCtx.createBiquadFilter();
+trebFilter.type = 'highshelf';
+trebFilter.frequency.value = 5500;
+lpfFilter = audioCtx.createBiquadFilter();
+lpfFilter.type = 'lowpass';
+lpfFilter.frequency.value = 15000;
+lpfFilter.Q.value = 0.65;
+wetGain = audioCtx.createGain();
+dryGain = audioCtx.createGain();
+masterGain = audioCtx.createGain();
+analyser = audioCtx.createAnalyser();
+analyser.fftSize = 256;
+inputGainNode.connect(hpfFilter);
+hpfFilter.connect(bodyFilter);
+bodyFilter.connect(bassFilter);
+bassFilter.connect(midDipFilter);
+midDipFilter.connect(midPeakFilter);
+midPeakFilter.connect(presFilter);
+presFilter.connect(trebFilter);
+trebFilter.connect(lpfFilter);
+lpfFilter.connect(wetGain);
+inputGainNode.connect(dryGain);
+wetGain.connect(masterGain);
+dryGain.connect(masterGain);
+const merger = audioCtx.createChannelMerger(2);
+masterGain.connect(merger, 0, 0);
+masterGain.connect(merger, 0, 1);
+merger.connect(audioCtx.destination);
+inputGainNode.connect(analyser);
+applyAudioParams();
+startVuMeter();
+const btn = document.getElementById('btnPower');
+btn.classList.add('active');
+btn.textContent = 'ÁUDIO ATIVO';
+document.getElementById('powerLed').classList.add('on');
+const chCount = (track && track.getSettings && track.getSettings().channelCount) || 2;
+document.getElementById('statusSub').textContent = UM2 INST 2 + MIC 1 (${chCount}ch) • ATIVO;
+showToast('Áudio UM2 (INST 2) ligado!');
+} catch (err) {
+showToast('Erro ao acessar áudio USB. Verifique permissão no Chrome.');
+}
+}
+function stopAudio(silent) {
+if (vuAnimId) cancelAnimationFrame(vuAnimId);
+if (scriptProcessor) {
+try { scriptProcessor.disconnect(); } catch (e) {}
+scriptProcessor = null;
+}
+if (mediaStream) {
+mediaStream.getTracks().forEach(t => t.stop());
+mediaStream = null;
+}
+if (audioCtx) {
+audioCtx.close();
+audioCtx = null;
+}
+document.getElementById('vuFill').style.width = '0%';
+const btn = document.getElementById('btnPower');
+btn.classList.remove('active');
+btn.textContent = 'LIGAR ÁUDIO';
+document.getElementById('powerLed').classList.remove('on');
+if (!silent) {
+document.getElementById('statusSub').textContent = 'UM2 INST 2 + MIC 1 • v4.4';
+}
+}
+function startVuMeter() {
+const data = new Uint8Array(analyser.frequencyBinCount);
+const fill = document.getElementById('vuFill');
+function tick() {
+if (!analyser) return;
+analyser.getByteTimeDomainData(data);
+let max = 0;
+for (let i = 0; i < data.length; i++) {
+const amp = Math.abs(data[i] - 128) / 128;
+if (amp > max) max = amp;
+}
+const pct = Math.min(100, Math.round(max * 200));
+fill.style.width = pct + '%';
+vuAnimId = requestAnimationFrame(tick);
+}
+tick();
+}
+document.getElementById('btnPower').addEventListener('click', () => {
+if (audioCtx) {
+stopAudio(false);
+showToast('Áudio desligado.');
+} else {
+startAudio();
+}
+});
+document.getElementById('audioInputSelect').addEventListener('change', () => {
+if (audioCtx) startAudio();
+});
+document.getElementById('btnFullscreen').addEventListener('click', () => {
+if (!document.fullscreenElement) {
+document.documentElement.requestFullscreen().catch(() => {});
+} else {
+document.exitFullscreen().catch(() => {});
+}
+});
+document.querySelectorAll('.swatch').forEach(sw => {
+sw.addEventListener('click', () => {
+if (sw.dataset.rainbow === 'true') {
+state.rainbow = true;
+} else {
+state.rainbow = false;
+state.rgbColor = sw.dataset.color;
+}
+saveState();
+applyTheme();
+});
+});
+document.getElementById('customColorPicker').addEventListener('input', (e) => {
+state.rainbow = false;
+state.rgbColor = e.target.value;
+saveState();
+applyTheme();
+});
+document.getElementById('btnMute').addEventListener('click', () => {
+isMuted = !isMuted;
+const btn = document.getElementById('btnMute');
+if (isMuted) {
+btn.classList.add('mute-active');
+btn.textContent = '🔇 MUTADO';
+showToast('Som mutado (0.0)');
+} else {
+btn.classList.remove('mute-active');
+btn.textContent = '🔇 MUTE';
+showToast('Som liberado');
+}
+applyAudioParams();
+});
+document.getElementById('btnBypass').addEventListener('click', () => {
+isBypass = !isBypass;
+const btn = document.getElementById('btnBypass');
+if (isBypass) {
+btn.classList.add('bypass-active');
+btn.textContent = 'BYPASS ATIVO';
+showToast('Som direto sem filtro');
+} else {
+btn.classList.remove('bypass-active');
+btn.textContent = 'BYPASS (CRU)';
+showToast('Simulação ativa');
+}
+applyAudioParams();
+});
+document.getElementById('btnLock').addEventListener('click', () => {
+state.locked = !state.locked;
+saveState();
+applyLockUI();
+showToast(state.locked ? 'Controles travados 🔒' : 'Controles destravados 🔓');
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+if (state.locked) {
+showToast('Destrave o cadeado 🔒 para restaurar.');
+return;
+}
+const def = FACTORY_PRESETS.find(f => f.id === state.activeId) || state.presets.find(p => p.id === state.activeId);
+if (def) {
+state.values = {
+vol: def.vol, bass: def.bass, mid: def.mid,
+pres: def.pres, treb: def.treb, body: def.body
+};
+saveState();
+updateSlidersUI();
+applyAudioParams();
+showToast('Regulagem restaurada.');
+}
+});
+document.getElementById('btnUpdatePreset').addEventListener('click', () => {
+const idx = state.presets.findIndex(p => p.id === state.activeId);
+if (idx !== -1) {
+state.presets[idx] = Object.assign({}, state.presets[idx], state.values);
+saveState();
+showToast("${state.presets[idx].name}" atualizado!);
+}
+});
+const saveModal = document.getElementById('saveModal');
+document.getElementById('btnOpenSaveModal').addEventListener('click', () => {
+document.getElementById('newPresetName').value = '';
+document.getElementById('newPresetDesc').value = '';
+saveModal.classList.add('open');
+setTimeout(() => document.getElementById('newPresetName').focus(), 80);
+});
+document.getElementById('btnCancelSave').addEventListener('click', () => {
+saveModal.classList.remove('open');
+});
+document.getElementById('btnConfirmSave').addEventListener('click', () => {
+const name = document.getElementById('newPresetName').value.trim();
+const desc = document.getElementById('newPresetDesc').value.trim() || 'Preset personalizado';
+if (!name) {
+showToast('Digite um nome para o novo preset.');
+return;
+}
+const newId = 'custom_' + Date.now();
+const newPreset = {
+id: newId,
+name: name,
+desc: desc,
+vol: state.values.vol,
+bass: state.values.bass,
+mid: state.values.mid,
+pres: state.values.pres,
+treb: state.values.treb,
+body: state.values.body,
+factory: false
+};
+state.presets.push(newPreset);
+state.activeId = newId;
+saveState();
+renderPresets();
+saveModal.classList.remove('open');
+showToast(Novo preset "${name}" salvo!);
+});
+const iaModal = document.getElementById('iaModal');
+document.getElementById('btnOpenIaModal').addEventListener('click', () => {
+document.getElementById('iaJsonInput').value = '';
+iaModal.classList.add('open');
+});
+document.getElementById('btnCancelIa').addEventListener('click', () => {
+iaModal.classList.remove('open');
+});
+document.getElementById('btnCopyPrompt').addEventListener('click', () => {
+const promptTxt = 'Gere APENAS um código JSON puro em uma única linha (sem explicações e sem markdown), usando exatamente estas chaves: {"name":"Nome Curto","desc":"Descrição curta","vol":8.0,"bass":5.0,"mid":5.0,"pres":5.0,"treb":5.0,"body":5.0} com valores numéricos de 0.0 a 10.0 (com uma casa decimal), regulando um timbre limpo de violão acústico com as seguintes características: ';
+navigator.clipboard.writeText(promptTxt).then(() => {
+showToast('Comando copiado! Cole na IA.');
+}).catch(() => {
+showToast('Não foi possível copiar automaticamente.');
+});
+});
+document.getElementById('btnLoadIa').addEventListener('click', () => {
+const raw = document.getElementById('iaJsonInput').value.trim();
+try {
+const start = raw.indexOf('{');
+const end = raw.lastIndexOf('}');
+if (start === -1 || end === -1) throw new Error();
+const obj = JSON.parse(raw.slice(start, end + 1));
+const clamp = n => Math.max(0, Math.min(10, Number(n) || 5.0));
+const newId = 'ia_' + Date.now();
+const preset = {
+id: newId,
+name: String(obj.name || 'Timbre IA').slice(0, 26),
+desc: String(obj.desc || 'Gerado por Script IA').slice(0, 48),
+vol: clamp(obj.vol),
+bass: clamp(obj.bass),
+mid: clamp(obj.mid),
+pres: clamp(obj.pres),
+treb: clamp(obj.treb),
+body: clamp(obj.body),
+factory: false
+};
+state.presets.push(preset);
+iaModal.classList.remove('open');
+selectPreset(newId);
+showToast(Timbre "${preset.name}" carregado!);
+} catch (e) {
+showToast('Script inválido. Verifique as chaves { ... }.');
+}
+});
+window.addEventListener('resize', resizeSliders);
+loadState();
+applyTheme();
+renderPresets();
+renderSliders();
+listDevices();
+})();
+</script>
+</body>
+</html>
+
