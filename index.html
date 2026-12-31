@@ -722,25 +722,44 @@
     <div class="presets-grid" id="presetsGrid"></div>
   </div>
 
-  <!-- 2. SLIDERS DE CORRER COM ESCALA -->
-  <div class="card-box faders-section">
-    <div class="card-header">
-      <span class="card-title">2. Mesa de Regulagem (Escala 0–10)</span>
-      <span style="font-size:0.7rem; color:#888;">Arraste na régua para cima ou para baixo</span>
+      <!-- 2. SLIDERS DE CORRER COM ESCALA -->
+    <div class="card-box faders-section">
+      <div class="card-header">
+        <span class="card-title">2. Mesa de Regulagem (Escala 0-10) <span id="lockStatusBadge" style="display:none; color:#ffaa00; margin-left:6px;">🔒 TRAVADO</span></span>
+        <span style="font-size:0.7rem; color:#888;">Arraste na régua para cima ou para baixo</span>
+      </div>
+      <div class="faders-board" id="fadersBoard"></div>
     </div>
-    <div class="faders-board" id="fadersBoard"></div>
-  </div>
 
-  <!-- 3. ACTIONS -->
-  <div class="actions-row">
-    <div style="display:flex; gap:6px; flex-wrap:wrap;">
-      <button id="bypassBtn" class="btn-cmd" type="button">Bypass: OFF</button>
-      <button id="resetBtn" class="btn-cmd" type="button">Restaurar</button>
-      <button id="openHelpBtn" class="btn-cmd" type="button">? Dica UM2</button>
+    <!-- 3. ACTIONS -->
+    <div class="actions-row">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button id="muteBtn" class="btn-cmd" type="button">🔇 Mute</button>
+        <button id="bypassBtn" class="btn-cmd" type="button">Bypass: OFF</button>
+        <button id="lockBtn" class="btn-cmd" type="button">🔓 Travar</button>
+        <button id="resetBtn" class="btn-cmd" type="button">Restaurar</button>
+        <button id="openHelpBtn" class="btn-cmd" type="button">? Dica UM2</button>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button id="saveBtn" class="btn-cmd" type="button">💾 Atualizar Atual</button>
+        <button id="openNewPresetBtn" class="btn-cmd primary" type="button">+ Salvar Novo Preset</button>
+      </div>
     </div>
-    <button id="saveBtn" class="btn-cmd primary" type="button">💾 Salvar Ajuste</button>
-  </div>
-</div>
+
+    <!-- MODAL SALVAR NOVO PRESET -->
+    <div id="newPresetModal" class="script-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:999; align-items:center; justify-content:center; padding:16px;">
+      <div style="background:#12121b; border:1.5px solid var(--rgb-main); border-radius:12px; width:100%; max-width:420px; padding:16px;">
+        <h3 style="color:var(--rgb-main); font-size:0.95rem; margin-bottom:8px;">+ Salvar Novo Preset</h3>
+        <p style="color:#999; font-size:0.78rem; margin-bottom:10px;">Digite um nome para criar um novo botão sem apagar o preset atual:</p>
+        <input id="newPresetNameInput" type="text" placeholder="Ex: Taylor Brilho Igreja, Base Folk..." style="width:100%; background:#07070c; color:#fff; border:1px solid #2e2e40; border-radius:7px; padding:9px; font-size:0.84rem; margin-bottom:8px; user-select:text; -webkit-user-select:text;">
+        <input id="newPresetDescInput" type="text" placeholder="Descrição curta (opcional)" style="width:100%; background:#07070c; color:#fff; border:1px solid #2e2e40; border-radius:7px; padding:9px; font-size:0.84rem; margin-bottom:12px; user-select:text; -webkit-user-select:text;">
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button id="cancelNewPresetBtn" class="btn-cmd" type="button">Cancelar</button>
+          <button id="confirmNewPresetBtn" class="btn-cmd primary" type="button">Salvar Novo</button>
+        </div>
+      </div>
+    </div>
+
 
 <!-- MODAL SCRIPT IA -->
 <div id="scriptModal" class="script-modal">
