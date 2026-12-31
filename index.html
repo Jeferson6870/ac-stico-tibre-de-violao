@@ -1211,15 +1211,25 @@
       ctx = new AudioCtx({ latencyHint: 0.005 });
       if (ctx.state === 'suspended') await ctx.resume();
 
-                   var rawSrc = ctx.createMediaStreamSource(stream);
-        rawSrc.channelCountMode = 'max';
+                var rawSrc = ctx.createMediaStreamSource(stream);
+        rawSrc.channelCount = 2;
+        rawSrc.channelCountMode = 'explicit';
         rawSrc.channelInterpretation = 'discrete';
-        var src = ctx.createGain();
-        src.gain.value = 1.4;
-        var splitter = ctx.createChannelSplitter(2);
-        rawSrc.connect(splitter);
-        splitter.connect(src, 0, 0);
-        try { splitter.connect(src, 1, 0); } catch (e) {}
+        var src = ctx.createScriptProcessor(256, 2, 1);
+        src.onaudioprocess = function(ev) {
+          var ib = ev.inputBuffer;
+          var ob = ev.outputBuffer.getChannelData(0);
+          var c0 = ib.getChannelData(0);
+          var c1 = ib.numberOfChannels > 1 ? ib.getChannelData(1) : c0;
+          for (var i = 0; i < ob.length; i++) {
+            ob[i] = c0[i] + c1[i];
+          }
+        };
+        var keepAlive = ctx.createGain();
+        keepAlive.gain.value = 0;
+        rawSrc.connect(src);
+        src.connect(keepAlive);
+        keepAlive.connect(ctx.destination);
 
 
 
