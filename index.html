@@ -1178,7 +1178,8 @@
           echoCancellation: false,
           noiseSuppression: false,
           autoGainControl: false,
-          channelCount: 1,
+                     channelCount: { min: 1, ideal: 2, max: 2 },
+
           latency: 0
         }
       };
@@ -1190,7 +1191,20 @@
       ctx = new AudioCtx({ latencyHint: 0.005 });
       if (ctx.state === 'suspended') await ctx.resume();
 
-      var src = ctx.createMediaStreamSource(stream);
+              var rawSrc = ctx.createMediaStreamSource(stream);
+        rawSrc.channelCount = 2;
+        rawSrc.channelCountMode = 'explicit';
+        rawSrc.channelInterpretation = 'discrete';
+        var src = ctx.createScriptProcessor(256, 2, 1);
+        src.onaudioprocess = function(e) {
+          var inB = e.inputBuffer;
+          var out = e.outputBuffer.getChannelData(0);
+          var c0 = inB.getChannelData(0);
+          var c1 = inB.numberOfChannels > 1 ? inB.getChannelData(1) : null;
+          for (var i = 0; i < out.length; i++) out[i] = c1 ? (c0[i] + c1[i]) : c0[i];
+        };
+        rawSrc.connect(src);
+
 
       nodeHpf = ctx.createBiquadFilter();
       nodeHpf.type = 'highpass';
