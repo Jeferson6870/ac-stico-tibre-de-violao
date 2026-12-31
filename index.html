@@ -1298,6 +1298,20 @@
 
   document.getElementById('powerBtn').addEventListener('click', togglePower);
 
+    var isMuted = false;
+  var isLocked = false;
+
+  document.getElementById('muteBtn').addEventListener('click', function() {
+    isMuted = !isMuted;
+    this.textContent = isMuted ? '🔇 MUTADO' : '🔇 Mute';
+    this.style.background = isMuted ? '#ff2a55' : '';
+    this.style.color = isMuted ? '#fff' : '';
+    if (typeof nodeMaster !== 'undefined' && nodeMaster && ctx) {
+      nodeMaster.gain.setTargetAtTime(isMuted ? 0 : Math.pow(params.vol / 10, 1.2) * 1.8, ctx.currentTime, 0.01);
+    }
+    if (!isMuted && typeof updateAudioNodes === 'function') updateAudioNodes();
+  });
+
   document.getElementById('bypassBtn').addEventListener('click', function() {
     isBypass = !isBypass;
     this.textContent = isBypass ? 'Bypass: ON (Cru)' : 'Bypass: OFF';
@@ -1305,7 +1319,20 @@
     updateAudioNodes();
   });
 
+  document.getElementById('lockBtn').addEventListener('click', function() {
+    isLocked = !isLocked;
+    this.textContent = isLocked ? '🔒 Travado' : '🔓 Travar';
+    this.style.borderColor = isLocked ? '#ffaa00' : '';
+    this.style.color = isLocked ? '#ffaa00' : '';
+    var badge = document.getElementById('lockStatusBadge');
+    if (badge) badge.style.display = isLocked ? 'inline' : 'none';
+    document.querySelectorAll('#fadersBoard input[type="range"]').forEach(function(sl) {
+      sl.disabled = isLocked;
+    });
+  });
+
   document.getElementById('resetBtn').addEventListener('click', function() {
+    if (isLocked) return;
     var def = PRESETS_DEFAULT.find(function(x) { return x.id === activeId; });
     if (def) {
       params = JSON.parse(JSON.stringify(def.p));
@@ -1320,10 +1347,34 @@
       presets[idx].p = JSON.parse(JSON.stringify(params));
       try { localStorage.setItem('acoustic_rgb_presets_v4_1', JSON.stringify(presets)); } catch (e) {}
       var self = this;
-      self.textContent = '✅ Salvo!';
-      setTimeout(function() { self.textContent = '💾 Salvar Ajuste'; }, 1500);
+      self.textContent = '💾 Atualizado!';
+      setTimeout(function() { self.textContent = '💾 Atualizar Atual'; }, 1500);
     }
   });
+
+  var newPresetModal = document.getElementById('newPresetModal');
+  document.getElementById('openNewPresetBtn').addEventListener('click', function() {
+    document.getElementById('newPresetNameInput').value = '';
+    document.getElementById('newPresetDescInput').value = '';
+    newPresetModal.style.display = 'flex';
+  });
+
+  document.getElementById('cancelNewPresetBtn').addEventListener('click', function() {
+    newPresetModal.style.display = 'none';
+  });
+
+  document.getElementById('confirmNewPresetBtn').addEventListener('click', function() {
+    var n = document.getElementById('newPresetNameInput').value.trim();
+    var d = document.getElementById('newPresetDescInput').value.trim() || 'Preset personalizado';
+    if (!n) return;
+    var newId = 'custom_' + Date.now();
+    presets.push({ id: newId, name: n, desc: d, custom: true, p: JSON.parse(JSON.stringify(params)) });
+    activeId = newId;
+    try { localStorage.setItem('acoustic_rgb_presets_v4_1', JSON.stringify(presets)); } catch (e) {}
+    renderPresets();
+    newPresetModal.style.display = 'none';
+  });
+
 
   document.getElementById('fsBtn').addEventListener('click', function() {
     if (!document.fullscreenElement) {
