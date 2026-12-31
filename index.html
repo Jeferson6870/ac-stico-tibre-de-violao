@@ -1128,7 +1128,7 @@
     if (!ctx || !isRunning) return;
     var now = ctx.currentTime;
 
-    if (params.vol <= 0.01) {
+    if ((typeof isMuted !== 'undefined' && isMuted) || params.vol <= 0.01) {
       nodeGain.gain.cancelScheduledValues(now);
       nodeGain.gain.setValueAtTime(0, now);
       return;
@@ -1144,15 +1144,16 @@
       return;
     }
 
-    nodeBody.gain.setValueAtTime(knobToDb(params.body, 9), now);
-    nodeBass.gain.setValueAtTime(knobToDb(params.bass, 11), now);
-    nodeMid.gain.setValueAtTime(knobToDb(params.mid, 10), now);
-    nodePres.gain.setValueAtTime(knobToDb(params.pres, 10), now);
-    nodeTreb.gain.setValueAtTime(knobToDb(params.treb, 11), now);
+    nodeBody.gain.setValueAtTime(knobToDb(params.body, 17), now);
+    nodeBass.gain.setValueAtTime(knobToDb(params.bass, 18), now);
+    nodeMid.gain.setValueAtTime(knobToDb(params.mid, 17), now);
+    nodePres.gain.setValueAtTime(knobToDb(params.pres, 18), now);
+    nodeTreb.gain.setValueAtTime(knobToDb(params.treb, 19), now);
 
-    var linearGain = Math.pow(params.vol / 10, 1.4) * 1.8;
+    var linearGain = Math.pow(params.vol / 10, 1.3) * 1.85;
     nodeGain.gain.setValueAtTime(linearGain, now);
   }
+
 
   async function listDevices() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
