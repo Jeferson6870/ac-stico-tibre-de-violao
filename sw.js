@@ -1,4 +1,4 @@
-const CACHE_NAME = 'acoustic-rgb-v4-1';
+const CACHE_NAME = 'acoustic-rgb-v4-4';
 const ASSETS = [
   './',
   './index.html',
