@@ -1197,23 +1197,31 @@
     try {
       var devId = document.getElementById('inputSelect').value;
 
-           var constraints = {
+          var constraints = {
         audio: {
           deviceId: devId ? { exact: devId } : undefined,
-          echoCancellation: { exact: false },
-          noiseSuppression: { exact: false },
-          autoGainControl: { exact: false },
-          channelCount: { ideal: 2 }
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+          latency: 0.005
         }
       };
 
       stream = await navigator.mediaDevices.getUserMedia(constraints);
-      var track = stream.getAudioTracks()[0];
-      if (track && track.applyConstraints) {
-        try {
-          await track.applyConstraints({
-            channelCount: 2,
-            echoCancellation: false,
+      await listDevices();
+
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      ctx = new AudioCtx({ latencyHint: 0.005 });
+      if (ctx.state === 'suspended') await ctx.resume();
+
+      var src = ctx.createMediaStreamSource(stream);
+      var monoSum = ctx.createGain();
+      monoSum.gain.value = 1.35;
+      monoSum.channelCount = 1;
+      monoSum.channelCountMode = 'explicit';
+      monoSum.channelInterpretation = 'speakers';
+      src.connect(monoSum);
+
             noiseSuppression: false,
             autoGainControl: false
           });
