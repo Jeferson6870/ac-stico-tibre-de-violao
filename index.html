@@ -1197,31 +1197,47 @@
     try {
       var devId = document.getElementById('inputSelect').value;
 
-            var constraints = {
+               var constraints = {
         audio: {
           deviceId: devId ? { exact: devId } : undefined,
-          echoCancellation: false,
-          noiseSuppression: false,
-          autoGainControl: false,
-          channelCount: 2
+          echoCancellation: { exact: false },
+          noiseSuppression: { exact: false },
+          autoGainControl: { exact: false },
+          channelCount: { ideal: 2 }
         }
       };
 
       stream = await navigator.mediaDevices.getUserMedia(constraints);
+      var track = stream.getAudioTracks()[0];
+      if (track && track.applyConstraints) {
+        try {
+          await track.applyConstraints({
+            channelCount: 2,
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false
+          });
+        } catch (e) {}
+      }
       await listDevices();
 
       var AudioCtx = window.AudioContext || window.webkitAudioContext;
-      ctx = new AudioCtx({ latencyHint: 'interactive' });
+      ctx = new AudioCtx({ latencyHint: 0 });
       if (ctx.state === 'suspended') await ctx.resume();
 
       var src = ctx.createMediaStreamSource(stream);
+      src.channelCount = 2;
+      src.channelCountMode = 'explicit';
+      src.channelInterpretation = 'discrete';
+
       var splitter = ctx.createChannelSplitter(2);
       var monoSum = ctx.createGain();
       monoSum.gain.value = 1.0;
 
       src.connect(splitter);
       splitter.connect(monoSum, 0, 0);
-      try { splitter.connect(monoSum, 1, 0); } catch (e) {}
+      splitter.connect(monoSum, 1, 0);
+
 
       nodeHpf = ctx.createBiquadFilter();
       nodeHpf.type = 'highpass';
