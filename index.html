@@ -1092,8 +1092,10 @@
     });
   }
 
-  function setSliderValue(key, raw) {
+   function setSliderValue(key, raw) {
+    if (typeof isLocked !== 'undefined' && isLocked) return;
     var clamped = Math.max(0, Math.min(10, Math.round(raw * 10) / 10));
+
     params[key] = clamped;
     var pct = (clamped / 10) * 100;
 
@@ -1189,21 +1191,13 @@
       btn.classList.remove('active');
       txt.textContent = 'LIGAR SOM';
       st.innerHTML = 'Status: <strong>Desligado</strong>';
-      document.getElementById('vuBar').style.width = '0%';
-      return;
-    }
-
-    try {
-      var devId = document.getElementById('inputSelect').value;
-      var constraints = {
+            var constraints = {
         audio: {
           deviceId: devId ? { exact: devId } : undefined,
           echoCancellation: false,
           noiseSuppression: false,
           autoGainControl: false,
-                     channelCount: { min: 1, ideal: 2, max: 2 },
-
-          latency: 0
+          channelCount: 2
         }
       };
 
@@ -1211,14 +1205,17 @@
       await listDevices();
 
       var AudioCtx = window.AudioContext || window.webkitAudioContext;
-      ctx = new AudioCtx({ latencyHint: 0.005 });
+      ctx = new AudioCtx({ latencyHint: 'interactive' });
       if (ctx.state === 'suspended') await ctx.resume();
 
-               var src = ctx.createMediaStreamSource(stream);
+      var src = ctx.createMediaStreamSource(stream);
+      var splitter = ctx.createChannelSplitter(2);
+      var monoSum = ctx.createGain();
+      monoSum.gain.value = 1.0;
 
-
-
-
+      src.connect(splitter);
+      splitter.connect(monoSum, 0, 0);
+      try { splitter.connect(monoSum, 1, 0); } catch (e) {}
 
       nodeHpf = ctx.createBiquadFilter();
       nodeHpf.type = 'highpass';
@@ -1255,26 +1252,22 @@
       nodeAnalyser = ctx.createAnalyser();
       nodeAnalyser.fftSize = 256;
 
-             var monoSum = ctx.createGain();
-        monoSum.channelCount = 1;
-        monoSum.channelCountMode = 'explicit';
-        monoSum.channelInterpretation = 'speakers';
+      monoSum.connect(nodeAnalyser);
+      nodeAnalyser.connect(nodeHpf);
+      nodeHpf.connect(nodeBody);
+      nodeBody.connect(nodeBass);
+      nodeBass.connect(nodeMid);
+      nodeMid.connect(nodePres);
+      nodePres.connect(nodeTreb);
+      nodeTreb.connect(nodeLpf);
+      nodeLpf.connect(nodeGain);
 
-        src.connect(monoSum);
-        monoSum.connect(nodeAnalyser);
-        nodeAnalyser.connect(nodeHpf);
-        nodeHpf.connect(nodeBody);
-        nodeBody.connect(nodeBass);
-        nodeBass.connect(nodeMid);
-        nodeMid.connect(nodePres);
-        nodePres.connect(nodeTreb);
-        nodeTreb.connect(nodeLpf);
-        nodeLpf.connect(nodeGain);
+      var outMerger = ctx.createChannelMerger(2);
+      nodeGain.connect(outMerger, 0, 0);
+      nodeGain.connect(outMerger, 0, 1);
+      outMerger.connect(ctx.destination);
 
-        var outMerger = ctx.createChannelMerger(2);
-        nodeGain.connect(outMerger, 0, 0);
-        nodeGain.connect(outMerger, 0, 1);
-        outMerger.connect(ctx.destination);
+       
 
 
       isRunning = true;
@@ -1307,15 +1300,16 @@
     var isMuted = false;
   var isLocked = false;
 
-  document.getElementById('muteBtn').addEventListener('click', function() {
+   document.getElementById('muteBtn').addEventListener('click', function() {
     isMuted = !isMuted;
     this.textContent = isMuted ? '🔇 MUTADO' : '🔇 Mute';
     this.style.background = isMuted ? '#ff2a55' : '';
     this.style.color = isMuted ? '#fff' : '';
-    if (typeof nodeMaster !== 'undefined' && nodeMaster && ctx) {
-      nodeMaster.gain.setTargetAtTime(isMuted ? 0 : Math.pow(params.vol / 10, 1.2) * 1.8, ctx.currentTime, 0.01);
+    if (nodeGain && ctx) {
+      nodeGain.gain.cancelScheduledValues(ctx.currentTime);
+      nodeGain.gain.setValueAtTime(isMuted ? 0 : Math.pow(params.vol / 10, 1.3) * 1.85, ctx.currentTime);
     }
-    if (!isMuted && typeof updateAudioNodes === 'function') updateAudioNodes();
+    updateAudioNodes();
   });
 
   document.getElementById('bypassBtn').addEventListener('click', function() {
