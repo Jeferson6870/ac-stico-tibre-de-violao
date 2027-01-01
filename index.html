@@ -1191,6 +1191,12 @@
       btn.classList.remove('active');
       txt.textContent = 'LIGAR SOM';
       st.innerHTML = 'Status: <strong>Desligado</strong>';
+            return;
+    }
+
+    try {
+      var devId = document.getElementById('inputSelect').value;
+
             var constraints = {
         audio: {
           deviceId: devId ? { exact: devId } : undefined,
