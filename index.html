@@ -1223,45 +1223,7 @@
       src.connect(monoSum);
 
             
-            autoGainControl: false
-          });
-        } catch (e) {}
-      }
-      await listDevices();
-
-      var AudioCtx = window.AudioContext || window.webkitAudioContext;
-      ctx = new AudioCtx({ latencyHint: 0 });
-      if (ctx.state === 'suspended') await ctx.resume();
-
-      var src = ctx.createMediaStreamSource(stream);
-      src.channelCount = 2;
-      src.channelCountMode = 'explicit';
-      src.channelInterpretation = 'discrete';
-
-      var splitter = ctx.createChannelSplitter(2);
-      var monoSum = ctx.createGain();
-      monoSum.gain.value = 1.0;
-
-      src.connect(splitter);
-      splitter.connect(monoSum, 0, 0);
-      splitter.connect(monoSum, 1, 0);
-
-      if (ctx.state === 'suspended') await ctx.resume();
-
-      var src = ctx.createMediaStreamSource(stream);
-      src.channelCount = 2;
-      src.channelCountMode = 'explicit';
-      src.channelInterpretation = 'discrete';
-
-      var splitter = ctx.createChannelSplitter(2);
-      var monoSum = ctx.createGain();
-      monoSum.gain.value = 1.0;
-
-      src.connect(splitter);
-      splitter.connect(monoSum, 0, 0);
-      splitter.connect(monoSum, 1, 0);
-
-
+   
       nodeHpf = ctx.createBiquadFilter();
       nodeHpf.type = 'highpass';
       nodeHpf.frequency.value = 75;
